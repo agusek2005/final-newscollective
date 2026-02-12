@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil - Noticias</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/05perfil.css') }}">
+</head>
+<body>
+  <header class="perfil">
+    <div class="info-perfil">
+      <h2 class="titulo"><a href="{{ url_for('home') }}">NewsCollective.</a></h2>
+      <h5 class="nombre">{{ user.username }}</h5>
+      <div class="datos">
+        <div class="info-perfil">📧 {{ user.email }}</div>
+        <button class="editar-perfil" type="button" onclick="location.href='{{ url_for('edit_profile_page') }}'">Editar Perfil</button>
+        <button class="subir" type="button" onclick="location.href='{{ url_for('upload_post_page') }}'">Subir Noticia</button>
+        
+
+      </div>
+    </div>
+  </header>
+
+  <nav class="secciones">
+    <button class="categoria" type="button" onclick="location.href='{{ url_for('profile_uploads') }}'">Mis Noticias</button>
+    <button class="categoria activa" type="button" onclick="location.href='{{ url_for('profile_likes') }}'">Me Gustaron</button>
+  </nav>
+
+  <section class="noticias-feed">
+    {% for p in posts %}
+    <article class="articulo">
+      <img src="{% set cleaned_img = p.image|img_url %}{% if cleaned_img %}{{ url_for('static', filename='uploads/' + cleaned_img) }}{% else %}{{ url_for('static', filename='img/perfil.png') }}{% endif %}" alt="Noticia">
+      <div class="contenido-noticias">
+        <h3 class="titulo-noticias">{{ p.title }}</h3>
+        <span class="fecha-noticias">{{ p.created_at }}</span>
+        <p class="descripcion-noticias">{{ p.description }}</p>
+          <h6 class="usuario">@{{ p.username }}</h6>
+          <div class="btn">
+            <button class="like{% if p.liked %} active{% endif %}" data-post-id="{{ p.id }}">👍</button>
+            <button class="dislike{% if p.disliked %} active{% endif %}" data-post-id="{{ p.id }}">👎</button>
+          </div>
+      </div>
+    </article>
+    {% endfor %}
+    {% if not posts %}
+    <p>No hay noticias en esta sección.</p>
+    {% endif %}
+  </section>
+
+  <script src="{{ url_for('static', filename='js/likes.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantalla de Administrador - NewsCollective</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin01.css') }}">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>Panel de Administrador</h1>
+      {% if user %}
+      <div class="user-info">
+        <span>Bienvenido, {{ user.username }}</span>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+  
+  <div class="contenedor">
+    <button class="boton" onclick="location.href='{{ url_for('admin_review') }}'">Verificar Noticias</button>
+    <button class="boton" onclick="location.href='{{ url_for('admin_category') }}'">Crear Nueva Categoría</button>
+    <button class="boton boton-logout" onclick="location.href='{{ url_for('logout') }}'">Cerrar Sesión</button>
+  </div>
+</body>
+</html>

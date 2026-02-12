@@ -1,0 +1,16 @@
+/* Estilos comunes */
+
+/* Link dentro del título para que sea clickeable pero mantenga el estilo */
+.titulo a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.titulo a:hover {
+  text-decoration: underline;
+}
+
+.titulo a:visited {
+  color: inherit;
+}

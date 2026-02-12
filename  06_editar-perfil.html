@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/06edit-perf.css') }}">
+    
+</head>
+<body>
+  <div class="titulo-container">
+    <h1 class="titulo">NewsCollective.</h1>
+  </div>
+  
+  <div class="editar-perfil">
+
+    <div class="edit-container">
+      <h2>Editar Perfil</h2>
+        <form class="edit-form" onsubmit="return validarFormulario()" action="/perfil/editar" method="post" enctype="multipart/form-data">
+          <label for="avatar">Foto de perfil:</label>
+          <input type="file" id="avatar" name="avatar" accept="image/*">
+    
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="nombre" name="nombre" value="{{ (user.display_name or user.username or '') if user else '' }}">
+
+          <label for="cont">Contraseña actual:</label>
+          <input type="text" id="cont" name="password" value="">
+
+          <label for="cont">Contraseña nueva:</label>
+          <input type="text" id="ncont" name="npassword" value="">
+          
+          <div class="buttons">
+            <button type="submit">Guardar Cambios</button>
+            <button type="reset" class="cancelar">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+
+  <script language="javascript" type="text/javascript" src="{{ url_for('static', filename='js/edit-perf.js') }}"></script>
+</body>
+</html>

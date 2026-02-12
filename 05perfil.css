@@ -1,0 +1,248 @@
+/* Reset y base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial;
+  background-color: #fafafa;
+  color: #333;
+}
+
+/* Header de perfil */
+.perfil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 20px;
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.foto-perfil {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-right: 20px;
+  object-fit: cover;
+}
+
+.info-perfil {
+  flex: 1;
+}
+
+.titulo{
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 0px;
+  text-align: right;
+  color: #2b35be;
+}
+
+.nombre {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.datos {
+  display: flex;
+  gap: 20px;
+}
+
+.datos div {
+  text-align: left;
+}
+
+.datos span {
+  display: block;
+  font-size: 14px;
+  color: #777;
+}
+
+.subir, .editar-perfil {
+  background-color: #2b35be; /* Color de fondo */
+  color: white; /* Color del texto */
+  border: none; /* Sin bordes */
+  border-radius: 25px; /* Bordes redondeados */
+  padding: 10px 20px; /* Espaciado interno */
+  cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+  font-size: 14px; /* Tamaño del texto */
+  font-weight: bold; /* Texto en negrita */
+  transition: all 0.3s ease; /* Transición suave para los efectos */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra para darle profundidad */
+}
+
+.subir:hover, .editar-perfil:hover {
+  background-color: #1a2480; /* Color más oscuro al pasar el cursor */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+  transform: translateY(-2px); /* Efecto de elevación */
+}
+
+.subir:active, .editar-perfil:active {
+  background-color: #0f1850; /* Color aún más oscuro al hacer clic */
+  transform: translateY(2px); /* Simula que el botón está presionado */
+}
+
+
+/* Tabs */
+.secciones {
+  display: flex;
+  justify-content: center;
+  background-color: white;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.categoria {
+  flex: 1;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  background-color: white;
+  font-weight: bold;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #2b35be;
+}
+
+.categoria.activa {
+  border-bottom: 2px solid #2b35be;
+  color: #2b35be;
+}
+
+/* Sección de noticias */
+.noticias-feed {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.articulo {
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  width: 960px;
+}
+
+.articulo img {
+  width: 100%;
+  height: auto;
+}
+
+.contenido-noticias {
+  padding: 15px;
+}
+
+.titulo-noticias {
+  font-size: 18px;
+  margin-bottom: 5px;
+  color: #3b3b3b;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.fecha-noticias {
+  font-size: 14px;
+  color: #888;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.descripcion-noticias {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #555;
+}
+.usuario {
+  font-size: 12px;
+  color: #3b3b3b;
+  margin-bottom: 10px;
+}
+.btn {
+  display: flex; /* Activa Flexbox */
+  align-items: center; /* Alinea verticalmente los elementos */
+  gap: 10px; /* Espaciado entre los botones */
+}
+.like, .dislike {
+  cursor: pointer;
+  background: linear-gradient(135deg, #ffffff, #626799); /* Fondo degradado */
+  color: white; /* Color del texto */
+  border: none; /* Sin bordes */
+  border-radius: 25px; /* Bordes redondeados */
+  padding: 10px 20px; /* Espaciado interno */
+  font-size: 16px; /* Tamaño del texto */
+  text-transform: uppercase; /* Texto en mayúsculas */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra para darle profundidad */
+  transition: all 0.3s ease; /* Transición suave para los efectos */
+  margin-bottom: 10px; /* Espaciado inferior */
+}
+
+.like:hover, .dislike:hover {
+  background: linear-gradient(135deg, #1a2480, #515fb8); /* Fondo degradado más oscuro */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+}
+
+#active {
+  background: linear-gradient(135deg, #1a2480, #515fb8); /* Color de fondo más oscuro */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+  transform: translateY(-2px); /* Efecto de elevación */
+}
+.estado-publicacion {
+  padding: 5px 5px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  color: #333;
+  cursor: pointer;
+  margin-left: auto; /* Espaciado entre el menú y los botones */
+  transition: all 0.3s ease;
+}
+
+.estado-publicacion:hover {
+  background-color: #e6e6e6;
+  border-color: #888;
+}
+
+.estado-publicacion:focus {
+  outline: none;
+  border-color: #2b35be;
+}
+/* Responsive */
+@media (max-width: 600px) {
+  .foto-perfil {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    height: 40px;
+    width: 40px;
+  }
+  .nombre {
+    text-align: left;
+    font-size: 18px;
+  }
+  .info-perfil {
+    font-size: 14px;
+  }
+  .subir , .editar-perfil {
+    font-size: 10px;
+    width: 100%; /* Asegura que ocupen todo el ancho disponible */
+    margin-bottom: 10px;
+  }
+  .titulo {
+    margin-top: 1px;
+    text-align: right;
+  }
+  
+  .articulo {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+}

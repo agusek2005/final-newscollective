@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/04subir_not.css') }}">
+    
+</head>
+<body>
+    <div class="titulo-container">
+        <h1 class="titulo"><a href="{{ url_for('home') }}">NewsCollective.</a></h1>
+    </div>
+    
+    
+    <section class="form">
+        <h2 class="title">Sube tu Noticia</h2>
+        {% if error == 'integrity' %}
+        <div class="error-message" style="color: darkred;">Ocurrió un error al publicar la noticia. Intentá de nuevo o contactá al administrador.</div>
+        {% endif %}
+        <form id="miFormulario" action="/subir" method="post" enctype="multipart/form-data">
+            <label for="nom01">Titulo:</label><br>
+            <input type="text" name="title" id="tit01">
+            <div class="error-message" id="error-tit01"></div>
+            <br><br>
+            <label for="descr">Añade un texto:</label><br>
+            <textarea name="description" id="des01" rows="5"></textarea>
+            <div class="error-message" id="error-des01"></div> 
+            <br><br>
+            <label for="arch01">Agregar Imagen:</label><br>
+            <input type="file" name="image" id="arch01">
+            <div class="error-message" id="error-arch01"></div>
+            <br><br>
+        
+            <label for="selcat">Categoria:</label><br>
+            <select id="selcat" name="category" title="Seleccione...">
+                <option value="0" disabled selected>Seleccionar..</option>
+                <option value="1000">Política</option>
+                <option value="2000">Economía</option>
+                <option value="3000">Deportes</option>
+                <option value="4000">Mundo</option>
+                <option value="5000">Espectaculos</option>
+                <option value="6000">Juegos</option>
+            </select>
+            <div class="error-message" id="error-selcat"></div>
+            <br><br>
+            <button id="btnPublicar" type="button">Publicar</button>
+            <button id="btnCancelar" type="button">Cancelar</button>
+        
+        </form>
+    </section>
+    <script language="javascript" type="text/javascript" src="{{ url_for('static', filename='js/subir-not.js') }}"></script>
+</body>
+</html>
+

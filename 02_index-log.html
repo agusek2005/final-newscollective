@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsCollective</title><link rel="stylesheet" href="{{ url_for('static', filename='css/01index.css') }}"> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/01index.css') }}">
+</head>
+<body>
+
+    <div class="titulo-container">
+      <h1 class="titulo"><a href="{{ url_for('home') }}">NewsCollective.</a></h1>
+    </div>
+
+    <div class="topnav" id="myTopnav">
+        <a href="{{ url_for('category', slug='politica') }}">Politica</a>
+        <a href="{{ url_for('category', slug='economia') }}">Economia</a>
+        <a href="{{ url_for('category', slug='deportes') }}">Deportes</a>
+        <a href="{{ url_for('category', slug='mundo') }}">Mundo</a>
+        <a href="{{ url_for('category', slug='espectaculos') }}">Espectaculos</a>
+        <a href="{{ url_for('category', slug='juegos') }}">Juegos</a>
+        <a href="javascript:void(0);" style="font-size:15px;" class="icon" onclick="myFunction()">&#9776;</a>
+        <div class="right-links">
+            <a href="{{ url_for('upload_post_page') }}">Sube tu noticia</a>
+            <a href="{{ url_for('profile_uploads') }}">Mi Perfil</a>
+            <a href="{{ url_for('logout') }}">Salir</a>
+        </div>
+    </div>
+    <main class="main-content">
+        {% if published %}
+        <div class="mensaje-exito" style="background: #e6ffed; color: #064; padding: 12px; border-radius: 6px; margin-bottom: 12px;">Noticia publicada correctamente ✅</div>
+        {% endif %}
+
+        <h2>El foro donde las noticias cobran voz.</h2>
+        <p>Comparte las noticias que más te impactaron.</p>
+        <p>Encuentra las mejores noticias de los últimos días, seleccionadas por lectores como vos.</p>
+    </main>
+
+    <div class="news-container">
+        <h2>Noticias Destacadas</h2>
+        <div class="news-grid">
+          {% for p in posts %}
+          <div class="news-item">
+            <img src="{% set cleaned_img = p.image|img_url %}{% if cleaned_img %}{{ url_for('static', filename='uploads/' + cleaned_img) }}{% else %}{{ url_for('static', filename='img/perfil.png') }}{% endif %}" class="img" alt="Noticia">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+            <p>@{{ p.username }}</p>
+            <div class="btn">
+              <button class="like{% if p.liked %} active{% endif %}" data-post-id="{{ p.id }}">👍</button>
+              <button class="dislike{% if p.disliked %} active{% endif %}" data-post-id="{{ p.id }}">👎</button>
+            </div>
+          </div>
+          {% endfor %}
+          {% if not posts %}
+          <p>No hay noticias para mostrar.</p>
+          {% endif %}
+        </div>
+      </div>
+
+    <script src="{{ url_for('static', filename='js/likes.js') }}"></script>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>NewsCollective</h3>
+            <p>Tu fuente de noticias confiables y actualizadas.</p>
+            <ul class="socials">
+                <li><a href="#"><img src="{{ url_for('static', filename='img/facebook.png') }}" alt="Facebook"></a></li>
+                <li><a href="#"><img src="{{ url_for('static', filename='img/twitter.png') }}" alt="Twitter"></a></li>
+                <li><a href="#"><img src="{{ url_for('static', filename='img/instagram.png') }}" alt="Instagram"></a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 NewsCollective. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+
+</body>
+</html>

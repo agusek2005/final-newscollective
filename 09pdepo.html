@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsCollective</title><link rel="stylesheet" href="{{ url_for('static', filename='css/01index.css') }}"> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/01index.css') }}">
+</head>
+<body>
+
+  <div class="titulo-container">
+    <h1 class="titulo"><a href="{{ url_for('home') }}">NewsCollective.</a></h1>
+  </div>
+
+    <div class="topnav" id="myTopnav">
+        <a href="{{ url_for('category', slug='politica') }}">Politica</a>
+        <a href="{{ url_for('category', slug='economia') }}">Economia</a>
+        <a class="active" href="{{ url_for('category', slug='deportes') }}">Deportes</a>
+        <a href="{{ url_for('category', slug='mundo') }}">Mundo</a>
+        <a href="{{ url_for('category', slug='espectaculos') }}">Espectaculos</a>
+        <a href="{{ url_for('category', slug='juegos') }}">Juegos</a>
+        <a href="javascript:void(0);" style="font-size:15px;" class="icon" onclick="myFunction()">&#9776;</a>
+        <div class="right-links">
+            <a href="{{ url_for('upload_post_page') }}">Sube tu noticia</a>
+            <a href="{{ url_for('profile_uploads') }}">Mi Perfil</a>
+            <a href="{{ url_for('logout') }}">Salir</a>
+        </div>
+    </div>
+    
+    <div class="container" data-current-category="deportes">
+      <input type="checkbox" id="toggle-filtro" hidden{% if filter_fecha or filter_keyword %} checked{% endif %}>
+      <label for="toggle-filtro" class="boton-filtro">{% if filter_fecha or filter_keyword %}Filtros activos ✓{% else %}Filtrar por...{% endif %}</label>
+  
+      <form class="filtro-form">
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" name="fecha" value="{{ filter_fecha or '' }}">
+  
+        <label for="palabra-clave">Palabras clave:</label>
+        <input type="text" id="palabra-clave" name="palabra-clave" placeholder="Buscar..." value="{{ filter_keyword or '' }}">
+        <button type="submit">Filtrar</button>
+      </form>
+    </div>
+    
+    <div class="news-container">
+      <h2>Noticias Recientes</h2>
+      <div class="news-grid">
+        {% for post in posts %}
+        <div class="news-item">
+          <img src="{% set cleaned_img = post.image|img_url %}{% if cleaned_img %}{{ url_for('static', filename='uploads/' + cleaned_img) }}{% else %}{{ url_for('static', filename='img/default.jpg') }}{% endif %}" class="img" alt="{{ post.title }}">
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.description }}</p>
+          <p class="fecha-noticias">{{ post.created_at }}</p>
+          <p>@{{ post.username }}</p>
+          <div class="btn">
+            <button class="like{% if post.liked %} active{% endif %}" data-post-id="{{ post.id }}">👍</button>
+            <button class="dislike{% if post.disliked %} active{% endif %}" data-post-id="{{ post.id }}">👎</button>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>NewsCollective</h3>
+            <p>Tu fuente de noticias confiables y actualizadas.</p>
+            <ul class="socials">
+                <li><a href="#"><img src="{{ url_for('static', filename='img/facebook.png') }}" alt="Facebook"></a></li>
+                <li><a href="#"><img src="{{ url_for('static', filename='img/twitter.png') }}" alt="Twitter"></a></li>
+                <li><a href="#"><img src="{{ url_for('static', filename='img/instagram.png') }}" alt="Instagram"></a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 NewsCollective. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/filtro.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/likes.js') }}"></script>
+
+</body>
+</html>

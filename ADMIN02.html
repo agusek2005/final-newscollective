@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisar Noticias - NewsCollective Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin02.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Panel de Revisión de Noticias</h1>
+            {% if user %}
+            <div class="user-info">
+                <span>Bienvenido, {{ user.username }}</span>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn-back">Volver al Dashboard</a>
+            </div>
+            {% endif %}
+        </div>
+    </header>
+    
+    <main class="panel">
+        <div class="container">
+            <input type="checkbox" id="toggle-filtro" hidden>
+            <label for="toggle-filtro" class="boton-filtro">Filtros</label>
+        
+            <form class="filtro-form" onsubmit="aplicarFiltros(event)">
+                <label for="fecha">Fecha:</label>
+                <input type="date" id="fecha" name="fecha">
+        
+                <label for="palabra-clave">Palabras clave:</label>
+                <input type="text" id="palabra-clave" name="palabra-clave" placeholder="Buscar...">
+                <button type="submit">Filtrar</button>
+            </form>
+        </div>
+    
+        <div id="posts-container">
+            {% if posts %}
+                {% for post in posts %}
+                <div class="noticia" data-post-id="{{ post.id }}">
+                    <h2>{{ post.titulo }}</h2>
+                    <p><strong>Autor:</strong> {{ post.username or 'Anónimo' }}</p>
+                    <p><strong>Categoría:</strong> {{ post.categoria or 'Sin categoría' }}</p>
+                    <p><strong>Fecha:</strong> {{ post.fechahora }}</p>
+                    <p>{{ post.textarea[:200] }}...</p>
+                    <select class="status-select" onchange="cambiarEstado({{ post.id }}, this.value)">
+                        <option value="" disabled selected>Estado</option>
+                        <option value="publico" {% if post.estado == 'publico' %}selected{% endif %}>Público</option>
+                        <option value="oculto" {% if post.estado == 'oculto' %}selected{% endif %}>Oculto</option>
+                    </select>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="no-posts">
+                <p>No hay noticias para revisar.</p>
+            </div>
+            {% endif %}
+        </div>
+    
+    </main>
+    
+    <script>
+    function cambiarEstado(postId, estado) {
+        fetch(`/api/posts/${postId}/status`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ activo: estado })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.ok) {
+                alert('Estado actualizado');
+            } else {
+                alert('Error: ' + (data.error || 'desconocido'));
+            }
+        })
+        .catch(err => console.error(err));
+    }
+    
+    function aplicarFiltros(e) {
+        e.preventDefault();
+        alert('Filtros no implementados aún');
+    }
+    </script>
+    
+</body>
+</html>

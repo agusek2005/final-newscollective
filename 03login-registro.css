@@ -1,0 +1,131 @@
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: Arial;
+    background-color: #f5f7fa;
+    margin: 0;
+    padding: 0;
+  }
+  .titulo{
+    font-size: 50px;
+    color: #2b35be;
+    text-align: center;
+    
+  }
+  .titulo-container {
+    width: 100%; /* Ocupa todo el ancho de la pantalla */
+    height: 100px; /* Altura del rectángulo */
+    background-color: #bdbcc0; /* Color de fondo del rectángulo */
+    display: flex; /* Usa flexbox para centrar el contenido */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+  }
+  #popupLogin:target {
+    display: flex;
+    animation: fadeIn 0.4s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .contenido-popup {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    position: absolute; /* O fixed si quieres que permanezca en la pantalla */
+    top: 45%; /* Centra verticalmente */
+    left: 50%; /* Centra horizontalmente */
+    transform: translate(-50%, -50%); /* Ajusta el contenedor al centro */
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    max-width: 500px;
+    width: 90%;
+    
+  }
+  
+  .contenido-popup h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  
+  .contenido-popup input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s;
+  }
+  
+  .contenido-popup input:focus {
+    border-color: #2b35be;
+    outline: none;
+  }
+  
+  .contenido-popup button {
+    width: 100%;
+    padding: 12px;
+    background-color: #2b35be;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s;
+  }
+  
+  .contenido-popup button:hover {
+    background-color: #2b35be;
+  }
+  
+  .contenido-popup .cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    text-decoration: none;
+    color: black;
+    font-size: 22px;
+  }
+  
+  .error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+    padding: 0 10px;
+}
+  .enlace-intercambio {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  
+  .contenedor-formulario form {
+    display: none;
+  }
+  
+  #pestania-login:checked ~ .formularios #formularioLogin,
+  #pestania-registro:checked ~ .formularios #formularioRegistro {
+    display: block;
+  }
+  
+  .contenedor-formulario input[type="radio"] {
+    display: none;
+  }
+  
+  @media (max-width: 600px) {
+    .contenido-popup {
+      width: 90%;
+      padding: 20px 15px;
+    }
+    
+  }

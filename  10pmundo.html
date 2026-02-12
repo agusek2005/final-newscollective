@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsCollective</title><link rel="stylesheet" href="{{ url_for('static', filename='css/01index.css') }}"> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/01index.css') }}">
+</head>
+<body>
+
+  <div class="titulo-container">
+    <h1 class="titulo">NewsCollective.</h1>
+  </div>
+
+    <div class="topnav" id="myTopnav">
+        <a href="{{ url_for('category', slug='politica') }}">Politica</a>
+        <a href="{{ url_for('category', slug='economia') }}">Economia</a>
+        <a href="{{ url_for('category', slug='deportes') }}">Deportes</a>
+        <a class="active" href="{{ url_for('category', slug='mundo') }}">Mundo</a>
+        <a href="{{ url_for('category', slug='espectaculos') }}">Espectaculos</a>
+        <a href="{{ url_for('category', slug='juegos') }}">Juegos</a>
+        <a href="javascript:void(0);" style="font-size:15px;" class="icon" onclick="myFunction()">&#9776;</a>
+        <div class="right-links">
+            <a href="{{ url_for('upload_post_page') }}">Sube tu noticia</a>
+            <a href="{{ url_for('profile_uploads') }}">Mi Perfil</a>
+            <a href="{{ url_for('logout') }}">Salir</a>
+        </div>
+    </div>
+    
+    <div class="container">
+      <input type="checkbox" id="toggle-filtro" hidden>
+      <label for="toggle-filtro" class="boton-filtro">Filtrar por...</label>
+  
+      <form class="filtro-form">
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" name="fecha">
+  
+        <label for="palabra-clave">Palabras clave:</label>
+        <input type="text" id="palabra-clave" name="palabra-clave" placeholder="Buscar...">
+        <button type="submit">Filtrar</button>
+      </form>
+    </div>
+    
+    <div class="news-container">
+      <h2>Noticias Recientes</h2>
+      <div class="news-grid">
+        <div class="news-item">
+          <img src="{{ url_for('static', filename='img/cristina.jpg') }}" class="img" alt="Noticia 1">
+          <h3>Cristina Kirchner cede y ordena una tregua en la guerra interna del peronismo</h3>
+          <p>La expresidenta acordó con Axel Kicillof apoyar la eliminación de las PASO en Buenos Aires, buscando unificar al peronismo ante el avance del oficialismo de Javier Milei.</p>
+          <p class="fecha-noticias">15 de abril de 2025</p>
+          <p>@carlos.perez</p>
+          <div class="btn">
+            <button class="like">👍</button>
+            <button class="dislike">👎</button>
+          </div>
+        </div>
+        <div class="news-item">
+          <img src="{{ url_for('static', filename='img/milei2.jfif') }}" class="img" alt="Noticia 1">
+          <h3>Milei y el secretario del Tesoro abren el diálogo sobre un acuerdo de comercio recíproco</h3>
+          <p>El presidente Javier Milei recibió al secretario del Tesoro de EE. UU., Scott Bessent, quien expresó apoyo a las reformas económicas argentinas e inició conversaciones sobre un acuerdo comercial.​</p>
+          <p class="fecha-noticias">15 de abril de 2025</p>
+          <p>@pedrosuarez</p>
+          <div class="btn">
+            <button class="like">👍</button>
+            <button class="dislike">👎</button>
+          </div>
+        </div>
+        <div class="news-item">
+          <img src="{{ url_for('static', filename='img/china.png') }}" class="img" alt="Noticia 1">
+          <h3>China reivindica su influencia en América Latina frente a Estados Unidos</h3>
+          <p>Tras la visita de Bessent a Buenos Aires, China renovó un swap de divisas con Argentina por 5.000 millones de dólares, reafirmando su presencia económica en la región.​</p>
+          <p class="fecha-noticias">16 de abril de 2025</p>
+          <p>@juan_fernandez</p>
+          <div class="btn">
+            <button class="like">👍</button>
+            <button class="dislike">👎</button>
+          </div>
+        </div>
+        <div class="news-item">
+          <img src="{{ url_for('static', filename='img/agro.jpg') }}" class="img" alt="Noticia 1">
+          <h3>Reforma cambiaria no impulsaría más ventas de granos en Argentina durante primeros días</h3>
+          <p>A pesar de la reciente liberalización del tipo de cambio, los productores agropecuarios no aceleraron la venta de granos, priorizando la cosecha ante la incertidumbre económica.​</p>
+          <p class="fecha-noticias">14 de abril de 2025</p>
+          <p>@ivanrios2003</p>
+          <div class="btn">
+            <button class="like">👍</button>
+            <button class="dislike">👎</button>
+          </div>
+        </div>
+        <div class="news-item">
+          <img src="{{ url_for('static', filename='img/scott.webp') }}" class="img" alt="Noticia 1">
+          <h3>Secretario del Tesoro Bessent dice EEUU apoya reformas económicas de Argentina</h3>
+          <p>Scott Bessent elogió las reformas económicas del gobierno de Javier Milei y destacó el interés de EE. UU. en fortalecer las relaciones comerciales bilaterales.​</p>
+          <p class="fecha-noticias">14 de abril de 2025</p>
+          <p>@mariana.lopez</p>
+          <div class="btn">
+            <button class="like">👍</button>
+            <button class="dislike">👎</button>
+          </div>
+        </div>
+        <div class="news-item">
+          <img src="{{ url_for('static', filename='img/telam.jpg') }}" class="img" alt="Noticia 1">
+          <h3>El Gobierno prorrogó la intervención de los medios públicos y Educ.ar</h3>
+          <p>Se extendió por un año la intervención de empresas estatales como RTA y Educ.ar, en línea con la política de reestructuración de medios públicos del gobierno.​​</p>
+          <p class="fecha-noticias">14 de abril de 2025</p>
+          <p>@carla.torres</p>
+          <div class="btn">
+            <button class="like">👍</button>
+            <button class="dislike">👎</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-container">
+        <h2>Noticias Destacadas</h2>
+        <div class="news-grid">
+          <div class="news-item">
+            <img src="{{ url_for('static', filename='img/jorgemacri.jfif') }}" class="img" alt="Noticia 1">
+            <h3>Jorge Macri oficializa el adelanto de las elecciones porteñas para 2025</h3>
+            <p>El jefe de Gobierno porteño anunció que las elecciones legislativas locales se realizarán el 6 de julio, separándose del calendario nacional y proponiendo la suspensión de las PASO.</p>
+            <p class="fecha-noticias">27 de diciembre de 2024</p>
+            <p>@jazmin.soriaa</p>
+            <div class="btn">
+              <button class="like">👍</button>
+              <button class="dislike">👎</button>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="{{ url_for('static', filename='img/gobierno.jpg') }}" class="img" alt="Noticia 1">
+            <h3>El Gobierno convocará a sesiones extraordinarias: incluirá en el temario la reforma política, pero dejará afuera los pliegos de la Corte</h3>
+            <p>El Ejecutivo convocó a sesiones extraordinarias para debatir la reforma política y la privatización de Aerolíneas Argentinas, excluyendo los pliegos de la Corte Suprema.​</p>
+            <p class="fecha-noticias">4 de diciembre de 2024</p>
+            <p>@leo.acosta_99</p>
+            <div class="btn">
+              <button class="like">👍</button>
+              <button class="dislike">👎</button>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="{{ url_for('static', filename='img/kicillof.jpg') }}" class="img" alt="Noticia 1">
+            <h3>El Gobierno de Kicillof adelantó que la Provincia empezará 2025 en emergencia económica</h3>
+            <p>Ante la falta de aprobación del Presupuesto 2025 y recortes del gobierno nacional, la provincia de Buenos Aires declaró la emergencia económica para el inicio del año.​</p>
+            <p class="fecha-noticias">30 de diciembre de 2024</p>
+            <p>@caro.bazan.x</p>
+            <div class="btn">
+              <button class="like">👍</button>
+              <button class="dislike">👎</button>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="{{ url_for('static', filename='img/mod.jpg') }}" class="img" alt="Noticia 1">
+            <h3>El Gobierno piensa en las próximas elecciones y sale al cruce de Axel Kicillof: “Se van a debatir dos modelos”</h3>
+            <p>El ministro Federico Sturzenegger criticó las políticas del gobernador bonaerense y planteó que las elecciones de 2025 enfrentarán dos modelos económicos distintos.​</p>
+            <p class="fecha-noticias">24 de diciembre de 2024</p>
+            <p>@thiago_monte</p>
+            <div class="btn">
+              <button class="like">👍</button>
+              <button class="dislike">👎</button>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="{{ url_for('static', filename='img/abor.webp') }}" class="img" alt="Noticia 1">
+            <h3>Argentina: Presidente de Diputados anticipa que en 2025 podrían buscar derogar ley de aborto</h3>
+            <p>Martín Menem, presidente de la Cámara de Diputados, expresó su intención de impulsar la derogación de la ley de aborto aprobada en 2020, aunque reconoció la falta de mayoría legislativa.​</p>
+            <p class="fecha-noticias">12 de diciembre de 2024</p>
+            <p>@flor_romerook</p>
+            <div class="btn">
+              <button class="like">👍</button>
+              <button class="dislike">👎</button>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="{{ url_for('static', filename='img/mil.webp') }}" class="img" alt="Noticia 1">
+            <h3>El Gobierno declaró al 2025 como el "Año de la Reconstrucción de la Nación Argentina" y puso una condición</h3>
+            <p>Mediante el Decreto 2/2025, el gobierno nacional estableció que todos los documentos oficiales llevarán la leyenda "Año de la Reconstrucción de la Nación Argentina", invitando a las provincias a adherirse​.​</p>
+            <p class="fecha-noticias">3 de enero de 2025</p>
+            <p>@martu.delgado_</p>
+            <div class="btn">
+              <button class="like">👍</button>
+              <button class="dislike">👎</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>NewsCollective</h3>
+            <p>Tu fuente de noticias confiables y actualizadas.</p>
+            <ul class="socials">
+                <li><a href="#"><img src="{{ url_for('static', filename='img/facebook.png') }}" alt="Facebook"></a></li>
+                <li><a href="#"><img src="{{ url_for('static', filename='img/twitter.png') }}" alt="Twitter"></a></li>
+                <li><a href="#"><img src="{{ url_for('static', filename='img/instagram.png') }}" alt="Instagram"></a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 NewsCollective. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+
+</body>
+</html>

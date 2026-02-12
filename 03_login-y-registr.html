@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login y Registro</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/03login-registro.css') }}">
+</head>
+<body>
+    <div class="titulo-container">
+      <h1 class="titulo"><a href="{{ url_for('home') }}">NewsCollective.</a></h1>
+    </div>
+    <div class="contenido-popup">
+      <a href="{{ url_for('home') }}" class="cerrar">&times;</a>
+
+      <div class="contenedor-formulario">
+        <input type="radio" name="pestania" id="pestania-login" checked>
+        <input type="radio" name="pestania" id="pestania-registro">
+
+        <div class="formularios">
+          <!-- Formulario de Login -->
+          <form id="formularioLogin">
+            <h2>Iniciar Sesión</h2>
+            <input type="text" id="loginUsuario" placeholder="Usuario o Email">
+            <div class="error-message" id="errorLoginUsuario"></div>
+            <input type="password" id="loginPassword" placeholder="Contraseña">
+            <div class="error-message" id="errorLoginPassword"></div>
+
+            <button type="button" id="btnLogin">Entrar</button>
+            <div class="enlace-intercambio">
+              ¿No tenés cuenta?
+              <label for="pestania-registro" style="color: steelblue; cursor: pointer;">Registrate</label>
+            </div>
+          </form>
+
+          <!-- Formulario de Registro -->
+          <form id="formularioRegistro">
+            <h2>Registro</h2>
+            <input type="text" id="usuario" placeholder="Usuario">
+            <div class="error-message" id="errorUsuario"></div>
+            <input type="email" id="email" placeholder="Email">
+            <div class="error-message" id="errorEmail"></div>
+            <input type="password" id="password" placeholder="Contraseña">
+            <div class="error-message" id="errorPassword"></div>
+            <input type="password" id="confirmar" placeholder="Confirmar contraseña">
+            <div class="error-message" id="errorConfirmar"></div>
+            <button type="button" id="btnRegistro">Registrarse</button>
+            <div class="enlace-intercambio">
+              ¿Ya tenés cuenta?
+              <label for="pestania-login" style="color: steelblue; cursor: pointer;">Iniciar sesión</label>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  
+    <script language="javascript" type="text/javascript" src="{{ url_for('static', filename='js/log_reg.js') }}"></script>
+</body>
+</html>

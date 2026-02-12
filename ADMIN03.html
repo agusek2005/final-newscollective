@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Categoría - NewsCollective Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin03.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Crear Categoría</h1>
+            {% if user %}
+            <div class="user-info">
+                <span>Bienvenido, {{ user.username }}</span>
+            </div>
+            {% endif %}
+        </div>
+    </header>
+    
+    <div class="edit-container">
+        <form class="edit-form" onsubmit="crearCategoria(event)">
+            <label for="nombre">Nombre:</label><br><br>
+            <input type="text" id="nombre" name="nombre" class="campo-texto" required><br><br>
+            <label for="descripcion">Descripción:</label><br><br>
+            <textarea id="descripcion" name="descripcion" class="campo-texto" required></textarea><br><br>
+
+            
+            <div class="buttons">
+                <button type="submit" class="guardar">Guardar Cambios</button>
+                <button type="button" class="cancelar" onclick="location.href='{{ url_for('admin_dashboard') }}'">Cancelar</button>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+    function crearCategoria(e) {
+        e.preventDefault();
+        alert('Funcionalidad de crear categoría no implementada aún');
+    }
+    </script>
+    
+</body>
+</html>

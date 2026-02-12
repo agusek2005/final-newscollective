@@ -1,0 +1,75 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: Arial;
+    background-color: #f2f2f2;
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.edit-container {
+    max-width: 500px;
+    margin: 50px auto;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 30px;
+    text-align: center;
+}
+
+.buttons{
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+}
+.guardar {
+    border-radius: 25px;
+    background-color: #2b35be;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+
+.cancelar{
+    background-color: #333;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.guardar:hover, .cancelar:hover {
+    opacity: 0.9;
+}
+.campo-texto {
+    width: 100%;
+    font-family: Arial;
+    font-size: 16px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+@media screen and (max-width: 768px) {
+    .edit-container {
+        width: 80%;
+        padding: 18px;
+    }
+}
